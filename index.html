@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalender Kegiatan Mahasiswa</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Kalender Kegiatan Mahasiswa</h1>
+  <p>Cari kegiatan kampus yang sesuai dengan minatmu.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="tools" aria-label="Cari dan filter kegiatan">
+    <label for="cari">Cari kegiatan</label>
+    <input id="cari" type="search">
+    <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+    <p id="status" role="status"></p>
+  </section>
+
+  <div id="hasil">
+    <h2>Kegiatan</h2>
+    <div class="cards" id="kartu"></div>
+    <h2>Jadwal kegiatan</h2>
+    <table>
+      <thead><tr><th>Kegiatan</th><th>Waktu</th><th>Lokasi</th></tr></thead>
+      <tbody id="jadwal"></tbody>
+    </table>
+  </div>
+  <p id="kosong" hidden>Tidak ada kegiatan yang cocok. Coba kata kunci lain. <button type="button" id="reset">Tampilkan semua</button></p>
+
+  <h2 id="minat">Sampaikan minatmu</h2>
+  <form id="form" novalidate>
+    <div><label for="nama">Nama</label><input id="nama" autocomplete="name" required><span class="err" id="e-nama"></span></div>
+    <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
+    <div class="full"><label for="topik">Topik (pendaftaran, kolaborasi, informasi jadwal)</label>
+      <select id="topik" required><option value=""></option><option>Pendaftaran</option><option>Kolaborasi</option><option>Informasi jadwal</option></select><span class="err" id="e-topik"></span></div>
+    <div class="full"><label for="pesan">Pesan</label><textarea id="pesan" rows="4" required></textarea><span class="err" id="e-pesan"></span></div>
+    <div class="full"><button class="primary">Kirim minat</button><p id="sukses" role="status"></p></div>
+  </form>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
